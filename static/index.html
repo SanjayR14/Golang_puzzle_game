@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoPuzzle - Swap Grid</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body  class="container" data-game-active="false">
+    <h1>GoPuzzle Game (Swap Grid)</h1>
+    <div class="controls">
+        <label for="imageUpload">Upload Image:</label>
+        <input type="file" id="imageUpload" class="button" accept="image/png, image/jpeg, image/gif, image/webp">
+        <button id="startButton">Start New Puzzle</button>
+    </div>
+    <div class="game-container">
+        <div id="puzzleGrid">
+            <p>Puzzle will appear here.</p>
+        </div>
+    </div>
+    <div id="timer">Time: 0s</div>
+    <div id="messageArea"></div>
+    <h1>Go WebSocket Chat (LAN)</h1>
+    <div id="status">Connecting...</div>
+    <div id="chatbox">
+    </div>
+    <div id="inputArea">
+        <input type="text" id="messageInput" placeholder="Enter message..." autocomplete="off">
+        <button id="sendButton">Send</button>
+    </div>
+
+    <script src="./script.js"></script>
+    
+
+</body>
+</html>

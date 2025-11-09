@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go WebSocket Chat (LAN)</title>
+    <style>
+        body { font-family: sans-serif; margin: 1em; }
+        #chatbox {
+            height: 300px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid #ccc;
+            overflow-y: scroll;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+        }
+        #chatbox p { margin: 5px 0; }
+        #inputArea { display: flex; width: 90%; max-width: 612px;}
+        #messageInput { flex-grow: 1; padding: 8px; border: 1px solid #ccc; }
+        #sendButton { padding: 8px 15px; border: 1px solid #ccc; margin-left: 5px; cursor: pointer; }
+        #status { font-style: italic; color: grey; font-size: 0.9em;}
+    </style>
+</head>
+<body>
+
+    <h1>Go WebSocket Chat (LAN)</h1>
+    <div id="status">Connecting...</div>
+    <div id="chatbox">
+    </div>
+    <div id="inputArea">
+        <input type="text" id="messageInput" placeholder="Enter message..." autocomplete="off">
+        <button id="sendButton">Send</button>
+    </div>
+
+    <script>
+        const chatbox = document.getElementById('chatbox');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const statusDiv = document.getElementById('status');
+        const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
+        const wsUrl = wsProtocol + window.location.host + '/ws';
+
+        let ws;
+
+        function connectWebSocket() {
+            statusDiv.textContent = `Connecting to ${wsUrl}...`;
+            ws = new WebSocket(wsUrl);
+            ws.onopen = function(event) {
+                console.log("WebSocket connection opened");
+                statusDiv.textContent = 'Connected!';
+                messageInput.disabled = false;
+                sendButton.disabled = false;
+                addSystemMessage("Connected to chat server.");
+            };
+
+            ws.onmessage = function(event) {
+                console.log("Message from server: ", event.data);
+                addChatMessage(event.data);
+            };
+
+            ws.onclose = function(event) {
+                console.log("WebSocket connection closed", event);
+                statusDiv.textContent = 'Disconnected. Attempting to reconnect...';
+                messageInput.disabled = true;
+                sendButton.disabled = true;
+                addSystemMessage("Disconnected. Trying to reconnect...");
+                setTimeout(connectWebSocket, 5000);
+            };
+
+            ws.onerror = function(event) {
+                console.error("WebSocket error observed:", event);
+                statusDiv.textContent = 'Connection Error!';
+                addSystemMessage("Connection error.");
+            };
+        }
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message && ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(message); 
+                messageInput.value = '';
+            } else if (!ws || ws.readyState !== WebSocket.OPEN) {
+                 addSystemMessage("Cannot send message: Not connected.");
+            }
+        }
+        sendButton.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function addChatMessage(message) {
+            const msgElement = document.createElement('p');
+            msgElement.textContent = message; 
+            chatbox.appendChild(msgElement);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+         function addSystemMessage(message) {
+            const msgElement = document.createElement('p');
+            msgElement.style.fontStyle = 'italic';
+            msgElement.style.color = 'gray';
+            msgElement.textContent = message;
+            chatbox.appendChild(msgElement);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+        messageInput.disabled = true; 
+        sendButton.disabled = true;
+        connectWebSocket();
+
+    </script>
+
+</body>
+</html>

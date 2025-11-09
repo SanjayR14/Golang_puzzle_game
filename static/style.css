@@ -1,0 +1,324 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 10px;
+    color:hsl(0, 0%, 100%);
+    background-color: #f4f4f4;
+}
+
+h1 { margin-top: 0; }
+
+.controls {
+    display: flex;              /* Makes children align horizontally */
+    align-items: center;        /* Align items vertically center */
+    gap: 10px;  
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 2px solid #1BFD9C;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.277);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    max-width: 800px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #00000071;
+    border: 3px solid #1BFD9C;
+    border-radius: 8px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+#puzzleGrid {
+    display: grid;
+    border: 3px solid #1BFD9C;
+    background-color: #0000002f;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    /* width and height set by JS */
+    /* grid-template-columns/rows set by JS */
+}
+
+/* Individual cells within the grid */
+.grid-cell {
+    border: 1px solid #aaa;
+    background-color: #ddd; /* Fallback if image fails */
+    /* --- UPDATED background handling --- */
+    background-size: 100% 100%;  /* Force image to fill the cell exactly */
+    background-position: top left; /* Position from top-left */
+    background-repeat: no-repeat;
+    /* --- End UPDATED background handling --- */
+    cursor: grab;
+    overflow: hidden;
+    transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+    user-select: none;
+    image-rendering: crisp-edges; /* Try crisp-edges for potentially sharper images */
+    /* Or: image-rendering: auto; */
+}
+
+
+.grid-cell:active {
+    cursor: grabbing;
+}
+
+.grid-cell.dragging {
+    opacity: 0.4;
+    border: 2px dashed red;
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.grid-cell.drag-over {
+    border: 2px dashed blue;
+    background-color: rgba(200, 200, 255, 0.5);
+}
+
+.grid-cell.correct {
+   box-shadow: inset 0 0 5px 2px rgba(144, 238, 144, 0.7);
+}
+
+#puzzleGrid.solved .grid-cell {
+    border: 1px solid lightgreen;
+    box-shadow: none;
+}
+
+#timer {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: darkred;
+}
+
+#messageArea {
+    margin-top: 10px;
+    min-height: 1.5em;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: rgb(255, 255, 255);
+}
+
+body[data-game-active="false"] .grid-cell {
+    cursor: default !important;
+}
+
+#chatbox {
+    height: 300px;
+    width: 90%;
+    max-width: 600px;
+    border: 3px solid #1BFD9C;
+    overflow-y: scroll;
+    padding: 10px;
+    margin-bottom: 10px;
+    color:rgb(255, 255, 255);
+    background-color: #00000090;
+    border-radius: 10px;
+}
+#chatbox p { margin: 5px 0; }
+#inputArea { display: flex; width: 90%; max-width: 612px;}
+#messageInput { flex-grow: 1; padding: 8px; border: 1px solid #ccc; }
+#sendButton { padding: 8px 15px; border: 1px solid #ccc; margin-left: 5px; cursor: pointer; }
+#status { font-style: italic; color: grey; font-size: 0.9em;}
+
+/* From Uiverse.io by cssbuttons-io 
+button {
+    align-items: center;
+    background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+    box-sizing: border-box;
+    color: #ffffff;
+    display: flex;
+    font-size: 18px;
+    justify-content: center;
+    line-height: 1em;
+    max-width: 100%;
+    min-width: 140px;
+    padding: 3px;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  button:active,
+  button:hover {
+    outline: 0;
+  }
+  
+  button span {
+    background-color: rgb(5, 6, 45);
+    padding: 16px 24px;
+    border-radius: 6px;
+    width: 100%;
+    height: 100%;
+    transition: 300ms;
+  }
+  
+  button:hover span {
+    background: none;
+  }
+  
+  button:active {
+    transform: scale(0.9);
+  }
+  */
+  /* From Uiverse.io by adamgiebl */ 
+button {
+    --green: #1BFD9C;
+    font-size: 15px;
+    padding: 0.7em 2.7em;
+    letter-spacing: 0.06em;
+    position: relative;
+    font-family: inherit;
+    border-radius: 0.6em;
+    overflow: hidden;
+    transition: all 0.3s;
+    line-height: 1.4em;
+    border: 2px solid var(--green);
+    background: linear-gradient(to right, rgba(27, 253, 156, 0.1) 1%, transparent 40%,transparent 60% , rgba(27, 253, 156, 0.1) 100%);
+    color: var(--green);
+    box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.4), 0 0 9px 3px rgba(27, 253, 156, 0.1);
+  }
+  
+  button:hover {
+    color: #82ffc9;
+    box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.6), 0 0 9px 3px rgba(27, 253, 156, 0.2);
+  }
+  
+  button:before {
+    content: "";
+    position: absolute;
+    left: -4em;
+    width: 4em;
+    height: 100%;
+    top: 0;
+    transition: transform .4s ease-in-out;
+    background: linear-gradient(to right, transparent 1%, rgba(27, 253, 156, 0.1) 40%,rgba(27, 253, 156, 0.1) 60% , transparent 100%);
+  }
+  
+  button:hover:before {
+    transform: translateX(15em);
+  }
+  
+/* From Uiverse.io by adamgiebl */ 
+.button {
+    --green: #1BFD9C;
+    font-size: 15px;
+    padding: 0.7em 2.7em;
+    letter-spacing: 0.06em;
+    position: relative;
+    font-family: inherit;
+    border-radius: 0.6em;
+    overflow: hidden;
+    transition: all 0.3s;
+    line-height: 1.4em;
+    border: 2px solid var(--green);
+    background: linear-gradient(to right, rgba(27, 253, 156, 0.1) 1%, transparent 40%,transparent 60% , rgba(27, 253, 156, 0.1) 100%);
+    color: var(--green);
+    box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.4), 0 0 9px 3px rgba(27, 253, 156, 0.1);
+  }
+  
+  .button:hover {
+    color: #82ffc9;
+    box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.6), 0 0 9px 3px rgba(27, 253, 156, 0.2);
+  }
+  
+  .button:before {
+    content: "";
+    position: absolute;
+    left: -4em;
+    width: 4em;
+    height: 100%;
+    top: 0;
+    transition: transform .4s ease-in-out;
+    background: linear-gradient(to right, transparent 1%, rgba(27, 253, 156, 0.1) 40%,rgba(27, 253, 156, 0.1) 60% , transparent 100%);
+  }
+  
+  .button:hover:before {
+    transform: translateX(15em);
+  }
+  
+/* From Uiverse.io by Cybercom682 
+.container {
+    width: 100%;
+    height: 100%;
+    --color: rgba(0, 115, 19, 0.3);
+    background-color: #191a1a;
+    background-image: linear-gradient(
+        180deg,
+        transparent 24%,
+        var(--color) 25%,
+        var(--color) 26%,
+        transparent 27%,
+        transparent 74%,
+        var(--color) 75%,
+        var(--color) 76%,
+        transparent 77%,
+        transparent
+      ),
+      linear-gradient(
+        45deg,
+        transparent 24%,
+        var(--color) 35%,
+        var(--color) 26%,
+        transparent 17%,
+        transparent 74%,
+        var(--color) 75%,
+        var(--color) 76%,
+        transparent 77%,
+        transparent
+      );
+    background-size: 55px 55px;
+  }*/
+  /* From Uiverse.io by csemszepp */ 
+.container {
+    width: 100%;
+    height: 100%;
+    --s: 200px; /* control the size */
+    --c1: #1d1d1d;
+    --c2: #4e4f51;
+    --c3: #3c3c3c;
+  
+    background: repeating-conic-gradient(
+          from 30deg,
+          #0000 0 120deg,
+          var(--c3) 0 180deg
+        )
+        calc(0.5 * var(--s)) calc(0.5 * var(--s) * 0.577),
+      repeating-conic-gradient(
+        from 30deg,
+        var(--c1) 0 60deg,
+        var(--c2) 0 120deg,
+        var(--c3) 0 180deg
+      );
+    background-size: var(--s) calc(var(--s) * 0.577);
+  }
+  
+  
+/* From Uiverse.io by Yaseen549 */ 
+input {
+    color: white;
+    border: 3px solid #1BFD9C;
+    border-radius: 10px;
+    padding: 10px 25px;
+    background: #00000092;
+    max-width: 80%;
+  }
+  
+input:active {
+    box-shadow: 2px 2px 15px #1BFD9C inset;
+  }

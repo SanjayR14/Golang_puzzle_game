@@ -1,0 +1,130 @@
+/* General Reset & Body Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Important for predictable sizing */
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Using Poppins, fallback to sans-serif */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Modern gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure body takes full viewport height */
+    color: #333;
+}
+
+/* Import Poppins font (optional, place in <head> or here) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Form Container Styling */
+.form-container {
+    background-color: #ffffff;
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px; /* Max width for the form */
+    text-align: center;
+}
+
+/* Heading Styling */
+.form-container h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+/* Form Group (Label + Input) Styling */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left; /* Align labels and inputs left */
+}
+
+.form-group label {
+    display: block; /* Make label take its own line */
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s ease; /* Smooth transition on focus */
+}
+
+.form-group input:focus {
+    border-color: #764ba2; /* Highlight color matching gradient */
+    outline: none; /* Remove default browser outline */
+    box-shadow: 0 0 5px rgba(118, 75, 162, 0.2); /* Subtle glow */
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block; /* Allows text-align: center on container */
+    width: 100%; /* Full width button */
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none; /* If using <a> tag styled as button */
+    transition: background 0.3s ease, transform 0.1s ease; /* Smooth transitions */
+    margin-top: 10px; /* Space above button */
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4191 100%); /* Slightly darker on hover */
+}
+
+.btn:active {
+    transform: scale(0.98); /* Slight shrink effect on click */
+}
+
+
+/* Switch Link Styling (Create Account / Login Here) */
+.switch-link {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.switch-link a {
+    color: #667eea; /* Link color matching gradient */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.switch-link a:hover {
+    color: #764ba2; /* Darker shade on hover */
+    text-decoration: underline;
+}
+
+/* Basic Input Validation Styling (Browser default can vary) */
+input:invalid {
+  border-color: #e74c3c; /* Red border for invalid input (HTML5 validation) */
+}
+
+/* Optional: Style placeholder text */
+::placeholder {
+  color: #aaa;
+  opacity: 1; /* Firefox */
+}
+:-ms-input-placeholder { /* Internet Explorer 10-11 */
+ color: #aaa;
+}
+::-ms-input-placeholder { /* Microsoft Edge */
+ color: #aaa;
+}
